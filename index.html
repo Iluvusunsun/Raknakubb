@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ทายใจคนน่ารัก555</title>
+<style>
+body{
+  font-family: sans-serif;
+  background:#ffeef2;
+  text-align:center;
+}
+.box{
+  background:white;
+  margin:20px auto;
+  padding:20px;
+  width:90%;
+  max-width:500px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+.choice{
+  display:inline-block;
+  margin:10px;
+  cursor:pointer;
+}
+.choice img{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border-radius:10px;
+  border:3px solid transparent;
+}
+.choice:hover img{
+  border:3px solid #ff6b81;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ทดสอบควาย^^</h1>
+<div id="quiz"></div>
+<div id="result"></div>
+
+<script>
+let score = 0;
+let current = 0;
+
+const questions = [
+{
+q:"ข้อ 1: กุชอบกินอะไร",
+choices:[
+{img:"https://upload.wikimedia.org/wikipedia/commons/6/6f/Wing_Zaap.jpg", text:"วิงแซ่บ"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/0/0b/Hainanese_Chicken_Rice.jpg", text:"ข้าวมันไก่"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/3e/Pad_Thai.jpg", text:"ผัดไทย"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Grilled_pork.jpg", text:"หมูกระทะ"}
+],
+answer:0
+},
+{
+q:"ข้อ 2: กุชอบของหวานอะไร",
+choices:[
+{img:"https://upload.wikimedia.org/wikipedia/commons/7/70/Chocolate_%28blue_background%29.jpg", text:"ช็อกโกแลต"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/6/6d/Ice_Cream.jpg", text:"ไอศกรีม"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/4/4b/Chocolate_cake.jpg", text:"เค้ก"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/4/4c/Donuts.jpg", text:"โดนัท"}
+],
+answer:0
+},
+{
+q:"ข้อ 3: กุชอบกินชาอะไร",
+choices:[
+{img:"https://upload.wikimedia.org/wikipedia/commons/0/0c/Green_tea.jpg", text:"ชาเขียว"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Thai_tea.jpg", text:"ชาไทย"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/6/6a/Bubble_Tea.png", text:"ชานม"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/2/2c/Iced_tea.jpg", text:"ชาเย็น"}
+],
+answer:0
+},
+{
+q:"ข้อ 4: กุชอบน้ำอัดลมอะไร",
+choices:[
+{img:"https://upload.wikimedia.org/wikipedia/commons/7/7f/Coca-Cola_glass_bottle.jpg", text:"โค้ก"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/a/a4/Pepsi_can.jpg", text:"เป๊ปซี่"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/6/6f/Fanta_Orange.jpg", text:"แฟนต้า"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/0/0b/Sprite_can.jpg", text:"สไปรท์"}
+],
+answer:0
+},
+{
+q:"ข้อ 5: กุชอบผลไม้อะไร",
+choices:[
+{img:"https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg", text:"มะม่วง"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/e/e4/Watermelon.jpg", text:"แตงโม"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg", text:"กล้วย"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/c/c4/Orange-Fruit-Pieces.jpg", text:"ส้ม"}
+],
+answer:0
+},
+{
+q:"ข้อ 6: ของกินเล่นกุชอบอะไร",
+choices:[
+{img:"https://upload.wikimedia.org/wikipedia/commons/a/a8/Fries.jpg", text:"เฟรนช์ฟราย"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/6/69/Potato-Chips.jpg", text:"เลย์"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/0/0b/Bread.jpg", text:"ขนมปัง"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/7/7b/Popcorn.jpg", text:"ป๊อปคอร์น"}
+],
+answer:0
+},
+{
+q:"ข้อ 7: กุชอบไปเที่ยวไหน",
+choices:[
+{img:"https://upload.wikimedia.org/wikipedia/commons/5/5b/Beach.jpg", text:"ทะเล"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/2/2c/Mountain.jpg", text:"ภูเขา"}
+],
+answer:0
+},
+{
+q:"ข้อ 8: เราคบกันวันไหน",
+choices:[
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Calendar.jpg", text:"26/02/69"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Calendar.jpg", text:"01/01/67"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Calendar.jpg", text:"14/02/68"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Calendar.jpg", text:"10/10/66"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Calendar.jpg", text:"05/05/65"}
+],
+answer:0
+},
+{
+q:"ข้อ 9: นิสัยกุเป็นยังไง",
+choices:[
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/35/Smiley.svg", text:"กวนตีน"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/35/Smiley.svg", text:"เรียบร้อย"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/35/Smiley.svg", text:"เงียบๆ"},
+{img:"https://upload.wikimedia.org/wikipedia/commons/3/35/Smiley.svg", text:"ขี้อาย"}
+],
+answer:0
+}
+];
+
+function showQuestion(){
+let q = questions[current];
+let html = "<div class='box'><h3>"+q.q+"</h3>";
+
+q.choices.forEach((c,i)=>{
+html += `
+<div class="choice" onclick="check(${i})">
+<img src="${c.img}">
+<br>${c.text}
+</div>`;
+});
+
+html += "</div>";
+document.getElementById("quiz").innerHTML = html;
+}
+
+function check(i){
+if(i === questions[current].answer) score++;
+current++;
+
+if(current < questions.length){
+showQuestion();
+}else{
+document.getElementById("quiz").innerHTML = "";
+document.getElementById("result").innerHTML =
+"ได้คะแนน "+score+"/9<br>" +
+(score >= 7 ? "เก่งจ้าๆไๆ!" : "ควาย");
+}
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
